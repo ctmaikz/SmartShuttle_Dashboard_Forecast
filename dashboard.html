@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartShuttle | Live monitoring</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="layout">
+ <aside class="sidebar">
+   <a class="brand" href="dashboard.html"><span class="brand-mark">S</span><span>SmartShuttle<small>Campus mobility</small></span></a>
+   <nav aria-label="Main navigation"><a href="dashboard.html" aria-current="page">Overview</a><a href="analytics.html">Analytics</a><a href="events.html">Event history</a><a href="forecast.html">Forecast</a></nav>
+   <div class="sidebar-bottom"><small>Shelter 01 · CPC357</small><button id="logoutButton" class="secondary">Sign out</button></div>
+ </aside>
+ <main class="main" id="pageContent" hidden>
+  <header class="page-header"><div><p class="eyebrow">Shelter 01</p><h1>Live monitoring</h1><p class="muted">Real-time status from your shelter device.</p></div><span class="account" id="userEmail"></span></header>
+  
+<section class="status-row card">
+ <div><span id="deviceStatus" class="status" data-state="offline" role="status">Connecting…</span><p class="muted small" id="databaseMessage" role="status">Connecting to Firebase…</p></div>
+ <div class="updated"><div class="muted small">Last successful upload (MYT)</div><strong id="lastUpdated">—</strong></div>
+</section>
+<p class="notice" id="staleNotice" hidden>Displayed readings are from the last received snapshot and may be outdated.</p>
+<section class="overview-grid">
+ <article class="card occupancy">
+  <div class="split"><h2>Passenger occupancy</h2><span id="shelterStatus" class="tag">—</span></div>
+  <div class="big-number" id="occupancy">— / —</div>
+  <div class="progress"><div id="occupancyBar"></div></div><p class="muted" id="occupancyPct">—</p>
+  <div class="counter-grid"><div><p>Total entries (since boot)</p><strong id="totalEntries">—</strong></div><div><p>Total exits (since boot)</p><strong id="totalExits">—</strong></div></div>
+ </article>
+ <article class="card led-card"><h2>Capacity indicator</h2><div class="traffic" aria-label="LED indicators"><div><span id="led-red" class="lamp red"></span><small>Full</small></div><div><span id="led-yellow" class="lamp yellow"></span><small>Nearly full</small></div><div><span id="led-green" class="lamp green"></span><small>Available</small></div></div><h3 id="ledStatus">—</h3><p class="muted small">Reflects the LED status reported by the device.</p></article>
+</section>
+<h2 class="section-heading">Transport &amp; shelter</h2>
+<section class="metric-grid">
+<article class="card metric"><p class="metric-label">Shuttle status</p><div class="metric-value" id="shuttleStatus" style="font-size: 22px;">—</div><p class="muted small">Distance-based prototype detection</p></article><article class="card metric"><p class="metric-label">Object distance</p><div class="metric-value" id="distance">—</div><p class="muted small">HC-SR04</p></article><article class="card metric"><p class="metric-label">Estimated passenger demand</p><div class="metric-value" id="passengerDemand">—</div><p class="muted small">Presence estimate, not a stop request</p></article><article class="card metric"><p class="metric-label">Human motion</p><div class="metric-value" id="motionDetected">—</div><p class="muted small">PIR sensor</p></article>
+<article class="card metric"><p class="metric-label">Recent activity</p><div class="metric-value" id="recentMotion">—</div><p class="muted small">PIR retention window</p></article>
+<article class="card metric"><p class="metric-label">Entrance sensors</p><div class="split"><span>IR 1</span><strong id="ir1">—</strong></div><div class="split"><span>IR 2</span><strong id="ir2">—</strong></div></article>
+</section>
+<h2 class="section-heading">Environment</h2><section class="metric-grid"><article class="card metric"><p class="metric-label">Temperature</p><div class="metric-value" id="temperature">—</div><p class="muted small">DHT11</p></article><article class="card metric"><p class="metric-label">Humidity</p><div class="metric-value" id="humidity">—</div><p class="muted small">Relative humidity</p></article><article class="card metric"><p class="metric-label">Weather status</p><div class="metric-value" id="weatherStatus">—</div><p class="muted small">Rain sensing plate</p></article></section>
+<h2 class="section-heading">Device diagnostics</h2><section class="metric-grid"><article class="card metric"><p class="metric-label">Wi-Fi signal</p><div class="metric-value" id="rssi">—</div><p class="muted small">Reported by ESP32</p></article><article class="card metric"><p class="metric-label">Uptime</p><div class="metric-value" id="uptime">—</div><p class="muted small">Seconds since last boot</p></article></section>
+<section class="card section"><div class="split"><h2>Recent activity</h2><a href="events.html" class="link">View event history</a></div><p class="muted small" id="recentMessage">Loading events…</p><div class="table-wrap"><table><thead><tr><th scope="col">Time (MYT)</th><th scope="col">Recorded change</th></tr></thead><tbody id="recentEvents"></tbody></table></div></section>
+<details class="card section"><summary>Firebase diagnostics</summary><p class="muted small">shelters/shelter_01/live</p><pre id="rawData">Waiting for data…</pre></details>
+  <footer>Smart Campus Shuttle Stop &amp; Shelter · Prototype monitoring</footer>
+ </main>
+</div>
+<script type="module" src="js/dashboard.js"></script>
+</body></html>

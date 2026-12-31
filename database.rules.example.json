@@ -1,0 +1,14 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "shelters": {
+      "shelter_01": {
+        ".read": "auth != null && (auth.uid === 'YOUR_DEVICE_UID' || auth.uid === 'YOUR_ADMIN_UID')",
+        ".write": "auth != null && auth.uid === 'YOUR_DEVICE_UID'",
+        "history": { ".indexOn": ["timestamp"] },
+        "events": { ".indexOn": ["timestamp"] }
+      }
+    }
+  }
+}

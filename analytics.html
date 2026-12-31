@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartShuttle | Historical analytics</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="layout">
+ <aside class="sidebar">
+   <a class="brand" href="dashboard.html"><span class="brand-mark">S</span><span>SmartShuttle<small>Campus mobility</small></span></a>
+   <nav aria-label="Main navigation"><a href="dashboard.html">Overview</a><a href="analytics.html" aria-current="page">Analytics</a><a href="events.html">Event history</a><a href="forecast.html">Forecast</a></nav>
+   <div class="sidebar-bottom"><small>Shelter 01 · CPC357</small><button id="logoutButton" class="secondary">Sign out</button></div>
+ </aside>
+ <main class="main" id="pageContent" hidden>
+  <header class="page-header"><div><p class="eyebrow">Shelter 01</p><h1>Historical analytics</h1><p class="muted">Explore recorded passenger and environmental trends.</p></div><span class="account" id="userEmail"></span></header>
+  
+<section class="card controls"><div><label for="rangeSelect">Historical range</label><select id="rangeSelect"><option value="30">Last 30 minutes</option><option value="60" selected>Last hour</option><option value="360">Last 6 hours</option><option value="1440">Last 24 hours</option><option value="0">All loaded samples</option></select></div><button class="primary" id="exportButton" disabled>Export CSV</button></section>
+<p id="historyMessage" class="muted" role="status">Loading historical records…</p>
+<section class="metric-grid"><article class="card metric"><p class="metric-label">Samples</p><div class="metric-value" id="recordCount">—</div></article><article class="card metric"><p class="metric-label">Average occupancy</p><div class="metric-value" id="avgOccupancy">—</div><p class="muted small">Mean of valid samples</p></article><article class="card metric"><p class="metric-label">Peak occupancy</p><div class="metric-value" id="peakOccupancy">—</div></article><article class="card metric"><p class="metric-label">First peak time (MYT)</p><div class="metric-value" id="peakTime">—</div></article><article class="card metric"><p class="metric-label">Average temperature</p><div class="metric-value" id="avgTemperature">—</div></article><article class="card metric"><p class="metric-label">Average humidity</p><div class="metric-value" id="avgHumidity">—</div></article></section>
+<p class="notice" id="chartNotice" hidden>Chart library could not load. The statistics, table and CSV export are still available.</p>
+<section id="charts" class="chart-grid" hidden>
+<article class="card span-all"><h2>Occupancy trend</h2><div class="chart"><canvas id="occupancyChart" aria-label="Passenger counts over time" role="img"></canvas></div></article>
+<article class="card"><h2>Temperature trend</h2><div class="chart"><canvas id="temperatureChart" aria-label="Temperature over time" role="img"></canvas></div></article>
+<article class="card"><h2>Humidity trend</h2><div class="chart"><canvas id="humidityChart" aria-label="Humidity over time" role="img"></canvas></div></article>
+</section>
+<section class="card section"><h2>Historical readings</h2><p class="muted small">Newest 100 rows from the selected range. CSV includes every matching loaded sample.</p><div class="table-wrap"><table><thead><tr><th scope="col">Time (MYT)</th><th scope="col">Passengers</th><th scope="col">Temperature</th><th scope="col">Humidity</th><th scope="col">Shuttle</th><th scope="col">Weather</th></tr></thead><tbody id="historyRows"></tbody></table></div></section>
+<p class="muted small">The 3,000 most recent cloud snapshots are loaded. Statistics describe these samples, not unobserved intervals.</p>
+  <footer>Smart Campus Shuttle Stop &amp; Shelter · Prototype monitoring</footer>
+ </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+<script type="module" src="js/analytics.js"></script>
+</body></html>

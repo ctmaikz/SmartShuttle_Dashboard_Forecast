@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartShuttle | November sample</title><link rel="stylesheet" href="css/style.css"></head>
+<body><main class="main" style="margin:0 auto;max-width:1100px">
+<header class="page-header"><div><h1>November 2026 analytics (sample)</h1><p class="muted">1 to 30 November, 7am to 7pm.</p></div></header>
+<p class="notice">Simulated data for demonstration only. These are not shuttle readings.</p>
+<section class="chart-grid">
+<article class="card span-all"><h2>Passengers per day</h2><div class="chart"><canvas id="p"></canvas></div></article>
+<article class="card"><h2>Average temperature (°C)</h2><div class="chart"><canvas id="t"></canvas></div></article>
+<article class="card"><h2>Average humidity (%)</h2><div class="chart"><canvas id="h"></canvas></div></article></section>
+<section class="card section"><h2>Daily summary</h2><div class="table-wrap"><table><thead><tr><th>Date</th><th>Average passengers</th><th>Peak passengers</th><th>Temperature (°C)</th><th>Humidity (%)</th></tr></thead><tbody id="rows"></tbody></table></div></section>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.9/dist/chart.umd.min.js"></script>
+<script>
+const d=[["2026-11-01",1.3,5,30.3,72],["2026-11-02",4.3,11,30.3,72.4],["2026-11-03",4.2,11,30.2,72.6],["2026-11-04",4.5,13,30.4,71.6],["2026-11-05",4.1,12,30.2,72.2],["2026-11-06",4.3,11,30.3,72.1],["2026-11-07",1.5,5,30.2,72.4],["2026-11-08",1.6,5,30.2,72.4],["2026-11-09",4.2,11,30.1,72.5],["2026-11-10",4.5,11,30.2,72],["2026-11-11",4.4,12,30.2,72.7],["2026-11-12",4.6,13,30.3,72.3],["2026-11-13",4.5,12,30.2,72.5],["2026-11-14",1.3,4,30.2,72.4],["2026-11-15",1.6,5,30.2,72.5],["2026-11-16",4.6,12,30.1,72.7],["2026-11-17",4,11,30.3,72.5],["2026-11-18",4.1,10,30.3,72.4],["2026-11-19",4.5,11,30.2,72.6],["2026-11-20",4.3,12,30.3,72.4],["2026-11-21",1,4,30.2,72.2],["2026-11-22",1.1,3,30.2,72.3],["2026-11-23",4.4,11,30.2,72.3],["2026-11-24",4.2,11,30.1,72.7],["2026-11-25",4.2,12,30.3,72.7],["2026-11-26",4.5,13,30.2,72.2],["2026-11-27",4.6,11,30.1,72.8],["2026-11-28",1.6,5,30.3,71.9],["2026-11-29",1.3,5,30.3,71.6],["2026-11-30",4.3,11,30.2,72.4]];
+for(const r of d){const tr=document.getElementById('rows').insertRow();r.forEach(v=>tr.insertCell().textContent=v);}
+function draw(id,sets){new Chart(document.getElementById(id),{type:'line',data:{labels:d.map(r=>r[0].slice(8)+' Nov'),datasets:sets.map(([label,i,c])=>({label,data:d.map(r=>r[i]),borderColor:c}))},options:{responsive:true,maintainAspectRatio:false,animation:false}});}
+draw('p',[['Average',1,'#0f766e'],['Peak',2,'#d97706']]);draw('t',[['Temperature',3,'#d97706']]);draw('h',[['Humidity',4,'#2563eb']]);
+</script></body></html>

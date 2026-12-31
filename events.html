@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartShuttle | Event history</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="layout">
+ <aside class="sidebar">
+   <a class="brand" href="dashboard.html"><span class="brand-mark">S</span><span>SmartShuttle<small>Campus mobility</small></span></a>
+   <nav aria-label="Main navigation"><a href="dashboard.html">Overview</a><a href="analytics.html">Analytics</a><a href="events.html" aria-current="page">Event history</a><a href="forecast.html">Forecast</a></nav>
+   <div class="sidebar-bottom"><small>Shelter 01 · CPC357</small><button id="logoutButton" class="secondary">Sign out</button></div>
+ </aside>
+ <main class="main" id="pageContent" hidden>
+  <header class="page-header"><div><p class="eyebrow">Shelter 01</p><h1>Event history</h1><p class="muted">Review changes reported by the hardware and cloud task.</p></div><span class="account" id="userEmail"></span></header>
+  
+<section class="card controls"><div><label for="categorySelect">Event category</label><select id="categorySelect"><option>All</option><option>Passenger</option><option>Shuttle</option><option>Weather</option><option>Shelter</option></select></div><button class="primary" id="exportEvents" disabled>Export CSV</button></section>
+<section class="card section"><div class="split"><h2>Recorded activity</h2><span class="tag" id="eventCount">—</span></div><p class="muted" id="eventMessage" role="status">Loading events…</p><div class="table-wrap"><table><thead><tr><th scope="col">Time (MYT)</th><th scope="col">Category</th><th scope="col">Recorded change</th><th scope="col">Passenger count</th></tr></thead><tbody id="eventRows"></tbody></table></div><p class="muted small">Loads up to 250 recent records. A record can contain multiple changes; timestamps represent the server upload time. Missing or grouped events are possible during a network interruption.</p></section>
+  <footer>Smart Campus Shuttle Stop &amp; Shelter · Prototype monitoring</footer>
+ </main>
+</div>
+<script type="module" src="js/events.js"></script>
+</body></html>

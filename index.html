@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartShuttle | Sign in</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body class="login-page">
+<section class="login-shell">
+<div class="login-intro"><div class="brand"><span class="brand-mark">S</span>SmartShuttle</div><h1>Campus transport, monitored in real time.</h1><p>Passenger occupancy, shuttle detection and shelter conditions from your IoT prototype.</p><div class="login-illustration" aria-hidden="true"><div class="shelter-roof"></div><div class="shelter-wall"><div class="shelter-seat"></div></div><div class="bus"><span></span><span></span><span></span></div><div class="road"></div></div><small>CPC357 · IoT Architecture &amp; Smart Applications</small></div>
+<main class="login-form"><h1>Sign in</h1><p class="muted">Use your assigned monitoring account.</p>
+<form id="loginForm">
+<label for="email">Email address</label><input type="email" id="email" autocomplete="username" placeholder="name@example.com" required>
+<label for="password">Password</label><input type="password" id="password" autocomplete="current-password" required>
+<button class="primary" id="loginButton" type="submit">Sign in</button>
+<p id="loginMessage" class="error" role="status" aria-live="polite"></p>
+</form></main></section>
+<script type="module" src="js/auth.js"></script></body></html>
